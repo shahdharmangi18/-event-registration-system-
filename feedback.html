@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Feedback</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+input,textarea,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2980b9;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Event Feedback</h2>
+
+<form id="feedbackForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<select id="event">
+<option value="Tech Fest">Tech Fest</option>
+<option value="Cultural Event">Cultural Event</option>
+<option value="Workshop">Workshop</option>
+</select>
+
+<select id="rating">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+
+<textarea id="comment" placeholder="Write feedback"></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script type="module" src="feedback.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin - Registrations</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#2980b9;
+color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Event Registrations</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Event</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCQ8ibziyyGqspCs2mfKyr0kj7Acn40w1o",
+authDomain: "event-registration-app-60793.firebaseapp.com",
+projectId: "event-registration-app-60793",
+storageBucket: "event-registration-app-60793.firebasestorage.app",
+messagingSenderId: "342116539402",
+appId: "1:342116539402:web:36aa338021754ee0dcd3f3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const querySnapshot = await getDocs(collection(db,"registrations"));
+
+querySnapshot.forEach((doc)=>{
+let data = doc.data();
+
+let row = `
+<tr>
+<td>${data.name}</td>
+<td>${data.email}</td>
+<td>${data.phone}</td>
+<td>${data.event}</td>
+</tr>
+`;
+
+document.getElementById("tableBody").innerHTML += row;
+});
+
+</script>
+
+</body>
+</html>
